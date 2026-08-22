@@ -1,0 +1,25 @@
+# Copy this file to terraform.tfvars and adjust if needed.
+# The defaults already match the lab spec, with one substitution: dc2.large has
+# been retired by AWS for new clusters, so ra3.large is used instead.
+
+aws_region  = "eu-west-1"
+environment = "dev"
+
+cluster_identifier = "redshift-tier3-lab"
+database_name      = "analytics"
+admin_username     = "awsadmin"
+node_type          = "ra3.large"
+number_of_nodes    = 2
+
+vpc_cidr      = "10.40.0.0/16"
+redshift_port = 5439
+
+snapshot_retention_days = 1
+maintenance_window      = "sun:03:00-sun:04:00"
+log_retention_days      = 7
+
+project     = "data-platform"
+lab         = "lab-3-1-redshift-setup"
+owner       = "data-engineering-team"
+purpose     = "data-warehouse-foundation"
+cost_center = "de-platform"
